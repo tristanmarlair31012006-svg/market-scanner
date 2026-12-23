@@ -651,10 +651,12 @@ function tirer(t) {
   const zone = { x, y, w: Math.min(sw - x, cote), h: Math.min(sh - y, haut) };
   const im = capturer(zone, 1540, 0.85);
   const vignette = capturer(c, 240, 0.6).b64;
+  // Photo nette, cadrée serré, pour la recherche par image.
+  const photo = I.vuesFaites ? '' : capturer(reduire(c, 1.12), 1100, 0.85).b64;
   I.enCours = ++numero; I.dernierTir = t; I.forcer = false; I.vuesFaites++;
   I.empreinte = empreinte(pyr[0], c); I.pyrTir = pyr[0]; I.epoqueTir = I.suiveur.epoque;
   captures.set(I.enCours, { cle: I.cle, cumul: I.suiveur.cumul, epoque: I.suiveur.epoque, versSuivi: im.versSuivi, w: im.w, h: im.h });
-  envoyer({ t: 'inspecter', cle: I.cle, capture: I.enCours, vue: I.vuesFaites, b64: im.b64, w: im.w, h: im.h, vignette });
+  envoyer({ t: 'inspecter', cle: I.cle, capture: I.enCours, vue: I.vuesFaites, b64: im.b64, w: im.w, h: im.h, vignette, photo });
   aide(I.vuesFaites === 1 ? 'Analyse de l’objet' : 'Analyse du nouvel angle');
   majBoutons();
 }
